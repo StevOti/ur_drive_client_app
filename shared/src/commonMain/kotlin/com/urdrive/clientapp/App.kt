@@ -25,6 +25,7 @@ import com.urdrive.clientapp.domain.model.ServiceItem
 import com.urdrive.clientapp.domain.model.Vehicle
 import com.urdrive.clientapp.presentation.auth.*
 import com.urdrive.clientapp.presentation.home.HomeScreen
+import com.urdrive.clientapp.presentation.profile.ProfileScreen
 
 /**
  * Main application composable for Ur Drive Vehicle Management & Service Booking Platform.
@@ -151,7 +152,25 @@ fun App() {
                             onDecline = { currentScreen = Screen.ONBOARDING_STEP_4 }
                         )
                         Screen.HOME -> HomeScreen(
-                            isDarkTheme = darkTheme
+                            isDarkTheme = darkTheme,
+                            onNavigate = { route ->
+                                when (route) {
+                                    "PROFILE" -> currentScreen = Screen.PROFILE
+                                    "GARAGE" -> currentScreen = Screen.GARAGE
+                                    "HOME" -> currentScreen = Screen.HOME
+                                }
+                            }
+                        )
+                        Screen.PROFILE -> ProfileScreen(
+                            isDarkTheme = darkTheme,
+                            onNavigate = { route ->
+                                when (route) {
+                                    "PROFILE" -> currentScreen = Screen.PROFILE
+                                    "GARAGE" -> currentScreen = Screen.GARAGE
+                                    "HOME" -> currentScreen = Screen.HOME
+                                    "SETTINGS" -> currentScreen = Screen.PROFILE
+                                }
+                            }
                         )
                         Screen.DASHBOARD -> DashboardScreen(
                             vehicle = selectedVehicle,
@@ -203,7 +222,7 @@ fun App() {
 enum class Screen {
     AUTH_INTRO, SIGN_UP, LOGIN, OTP_SIGNUP, OTP_LOGIN,
     ONBOARDING_STEP_1, ONBOARDING_STEP_2, ONBOARDING_STEP_3, ONBOARDING_STEP_4, TERMS_CONDITIONS,
-    HOME, DASHBOARD, GARAGE, SERVICE_CATALOG, CHECKOUT, SUCCESS
+    HOME, PROFILE, DASHBOARD, GARAGE, SERVICE_CATALOG, CHECKOUT, SUCCESS
 }
 
 @Composable

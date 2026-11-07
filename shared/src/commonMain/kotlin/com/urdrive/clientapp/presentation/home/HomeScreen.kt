@@ -23,8 +23,8 @@ import com.urdrive.clientapp.presentation.theme.UrDriveTypography
 /**
  * ============================================================================
  * HOME SCREEN UI (Based on Figma template & Phase 1-3 design components)
- * Features: Top Navbar, Image Banner Slider, Section Headers, Horizontal Card Scroll,
- * Vertical Content Rows, and Bottom Navigation Footer with Light/Dark theme support.
+ * Features: Top Navbar with 3-dot dropdown (Profile, My Cars), Image Banner Slider,
+ * Section Headers, Horizontal Card Scroll, Vertical Content Rows, and Bottom Nav (with Settings).
  * ============================================================================
  */
 
@@ -35,6 +35,8 @@ fun HomeScreen(
     onNavigate: (String) -> Unit = {}
 ) {
     var selectedBottomNavIndex by remember { mutableStateOf(0) }
+    var menuExpanded by remember { mutableStateOf(false) }
+
     val backgroundColor = if (isDarkTheme) UrDriveColors.Monochromatic01 else UrDriveColors.Monochromatic09
     val surfaceColor = if (isDarkTheme) UrDriveColors.Monochromatic02 else UrDriveColors.Monochromatic10
     val textColor = if (isDarkTheme) UrDriveColors.FontWhite else UrDriveColors.FontDark
@@ -61,8 +63,29 @@ fun HomeScreen(
                     IconButton(onClick = { /* Search action */ }) {
                         Text(text = "🔍", fontSize = 18.sp)
                     }
-                    IconButton(onClick = { /* Menu action */ }) {
-                        Text(text = "⋯", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Box {
+                        IconButton(onClick = { menuExpanded = true }) {
+                            Text(text = "⋯", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        }
+                        DropdownMenu(
+                            expanded = menuExpanded,
+                            onDismissRequest = { menuExpanded = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("👤 Profile") },
+                                onClick = {
+                                    menuExpanded = false
+                                    onNavigate("PROFILE")
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("🚗 My Cars") },
+                                onClick = {
+                                    menuExpanded = false
+                                    onNavigate("GARAGE")
+                                }
+                            )
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = surfaceColor)
@@ -71,7 +94,16 @@ fun HomeScreen(
         bottomBar = {
             UrDriveBottomNavigationBar(
                 selectedIndex = selectedBottomNavIndex,
-                onItemSelected = { selectedBottomNavIndex = it },
+                onItemSelected = { index ->
+                    selectedBottomNavIndex = index
+                    when (index) {
+                        0 -> onNavigate("HOME")
+                        1 -> {} // Favorites
+                        2 -> {} // Cart
+                        3 -> {} // Search
+                        4 -> onNavigate("PROFILE") // Replaced Profile icon with Settings/Profile navigation
+                    }
+                },
                 isDarkTheme = isDarkTheme
             )
         },
