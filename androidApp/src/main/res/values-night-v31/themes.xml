@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.UrDriveClientApp" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#1A1A1A</item>
+        <item name="android:statusBarColor">#1A1A1A</item>
+        <item name="android:navigationBarColor">#1A1A1A</item>
+
+        <!-- Android 12+ Native Splash Screen (Dark Mode) -->
+        <item name="android:windowSplashScreenBackground">#1A1A1A</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_app_logo</item>
+    </style>
+</resources>
