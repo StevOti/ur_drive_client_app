@@ -26,9 +26,10 @@ import com.urdrive.clientapp.domain.model.Vehicle
 import com.urdrive.clientapp.presentation.auth.*
 import com.urdrive.clientapp.presentation.home.HomeScreen
 import com.urdrive.clientapp.presentation.profile.ProfileScreen
+import com.urdrive.clientapp.presentation.theme.UrDriveColors
 
 /**
- * Main application composable for Ur Drive Vehicle Management & Service Booking Platform.
+ * Main application composable for Ur_Drive Vehicle Management & Service Booking Platform.
  * Features automatic light/dark theme adaptation, onboarding flows, and authentication (Sign In & Sign Up).
  */
 @Composable
@@ -37,23 +38,23 @@ fun App() {
     val darkTheme = isSystemInDarkTheme()
     val colorScheme = if (darkTheme) {
         darkColorScheme(
-            primary = Color(0xFF60A5FA),
-            secondary = Color(0xFF2DD4BF),
-            background = Color(0xFF0F172A),
-            surface = Color(0xFF1E293B),
-            primaryContainer = Color(0xFF1E3A8A),
-            onBackground = Color(0xFFF8FAFC),
-            onSurfaceVariant = Color(0xFF94A3B8)
+            primary = UrDriveColors.MarketplacePrimary,
+            secondary = UrDriveColors.Brand06,
+            background = UrDriveColors.Monochromatic01,
+            surface = UrDriveColors.Monochromatic02,
+            primaryContainer = UrDriveColors.Brand03,
+            onBackground = UrDriveColors.FontWhite,
+            onSurfaceVariant = UrDriveColors.Monochromatic07
         )
     } else {
         lightColorScheme(
-            primary = Color(0xFF1E3A8A),
-            secondary = Color(0xFF0D9488),
-            background = Color(0xFFF8FAFC),
-            surface = Color(0xFFFFFFFF),
-            primaryContainer = Color(0xFFDBEAFE),
-            onBackground = Color(0xFF0F172A),
-            onSurfaceVariant = Color(0xFF64748B)
+            primary = UrDriveColors.MarketplacePrimary,
+            secondary = UrDriveColors.Brand04,
+            background = UrDriveColors.Monochromatic10,
+            surface = UrDriveColors.Monochromatic10,
+            primaryContainer = UrDriveColors.Brand09,
+            onBackground = UrDriveColors.FontDark,
+            onSurfaceVariant = UrDriveColors.Monochromatic05
         )
     }
 
@@ -85,7 +86,7 @@ fun App() {
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
-            Box(modifier = Modifier.fillMaxSize().safeContentPadding()) {
+            Box(modifier = Modifier.fillMaxSize()) {
                 AnimatedContent(
                     targetState = currentScreen,
                     transitionSpec = {
@@ -94,62 +95,8 @@ fun App() {
                     }
                 ) { screen ->
                     when (screen) {
-                        Screen.AUTH_INTRO -> AuthIntroScreen(
-                            onSignUpClick = { currentScreen = Screen.SIGN_UP },
-                            onLoginClick = { currentScreen = Screen.LOGIN }
-                        )
-                        Screen.SIGN_UP -> AuthSignUpScreen(
-                            viewModel = authViewModel,
-                            onBackClick = { currentScreen = Screen.AUTH_INTRO },
-                            onLoginClick = { currentScreen = Screen.LOGIN },
-                            onNavigateToOtp = { currentScreen = Screen.OTP_SIGNUP }
-                        )
-                        Screen.OTP_SIGNUP -> AuthOtpScreen(
-                            viewModel = authViewModel,
-                            isSignUpFlow = true,
-                            onBackClick = { currentScreen = Screen.SIGN_UP },
-                            onRedirectToLogin = { currentScreen = Screen.LOGIN },
-                            onRedirectToDashboard = { currentScreen = Screen.ONBOARDING_STEP_1 }
-                        )
-                        Screen.LOGIN -> AuthLoginScreen(
-                            viewModel = authViewModel,
-                            onBackClick = { currentScreen = Screen.AUTH_INTRO },
-                            onSignUpClick = { currentScreen = Screen.SIGN_UP },
-                            onNavigateToOtp = { currentScreen = Screen.OTP_LOGIN }
-                        )
-                        Screen.OTP_LOGIN -> AuthOtpScreen(
-                            viewModel = authViewModel,
-                            isSignUpFlow = false,
-                            onBackClick = { currentScreen = Screen.LOGIN },
-                            onRedirectToLogin = { currentScreen = Screen.LOGIN },
-                            onRedirectToDashboard = { currentScreen = Screen.HOME }
-                        )
-                        // Post-OTP Sign Up Onboarding Wizard Steps
-                        Screen.ONBOARDING_STEP_1 -> OnboardingStep1Screen(
-                            viewModel = authViewModel,
-                            onNext = { currentScreen = Screen.ONBOARDING_STEP_2 },
-                            onBack = { currentScreen = Screen.OTP_SIGNUP }
-                        )
-                        Screen.ONBOARDING_STEP_2 -> OnboardingStep2Screen(
-                            viewModel = authViewModel,
-                            onNext = { currentScreen = Screen.ONBOARDING_STEP_3 },
-                            onBack = { currentScreen = Screen.ONBOARDING_STEP_1 }
-                        )
-                        Screen.ONBOARDING_STEP_3 -> OnboardingStep3Screen(
-                            viewModel = authViewModel,
-                            onNext = { currentScreen = Screen.ONBOARDING_STEP_4 },
-                            onBack = { currentScreen = Screen.ONBOARDING_STEP_2 }
-                        )
-                        Screen.ONBOARDING_STEP_4 -> OnboardingStep4Screen(
-                            viewModel = authViewModel,
-                            onNext = { currentScreen = Screen.TERMS_CONDITIONS },
-                            onBack = { currentScreen = Screen.ONBOARDING_STEP_3 }
-                        )
-                        Screen.TERMS_CONDITIONS -> TermsConditionsScreen(
-                            onAgreeAndContinue = {
-                                currentScreen = Screen.HOME
-                            },
-                            onDecline = { currentScreen = Screen.ONBOARDING_STEP_4 }
+                        Screen.AUTH_INTRO -> UrDriveOnboardingFlow(
+                            onFinishOnboarding = { currentScreen = Screen.HOME }
                         )
                         Screen.HOME -> HomeScreen(
                             isDarkTheme = darkTheme,
@@ -220,9 +167,7 @@ fun App() {
 }
 
 enum class Screen {
-    AUTH_INTRO, SIGN_UP, LOGIN, OTP_SIGNUP, OTP_LOGIN,
-    ONBOARDING_STEP_1, ONBOARDING_STEP_2, ONBOARDING_STEP_3, ONBOARDING_STEP_4, TERMS_CONDITIONS,
-    HOME, PROFILE, DASHBOARD, GARAGE, SERVICE_CATALOG, CHECKOUT, SUCCESS
+    AUTH_INTRO, HOME, PROFILE, DASHBOARD, GARAGE, SERVICE_CATALOG, CHECKOUT, SUCCESS
 }
 
 @Composable

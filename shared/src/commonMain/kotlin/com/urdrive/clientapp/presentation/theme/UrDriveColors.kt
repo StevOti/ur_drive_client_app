@@ -40,6 +40,11 @@ object UrDriveColors {
     val Warning = Color(0xFFEEA63A)
     val Error = Color(0xFFE52B67)
 
+    // --- Marketplace Semantic Aliases (Neighbourfind Design System) ---
+    val MarketplacePrimary = Color(0xFFF4A21A)  // Golden Orange for primary actions, active filters, sent bubbles
+    val MarketplaceSurface = Color(0xFFF2F2F2)  // Light gray container for search bars, helper cards
+    val MarketplaceBackground = Color(0xFFFFFFFF) // Clean white app canvas background
+
     // --- Typography & Font Intent Colors ---
     val FontDark = Color(0xFF0F0F0F)
     val FontMid = Color(0xFF0F0F0F).copy(alpha = 0.6f)      // 60% opacity variant
